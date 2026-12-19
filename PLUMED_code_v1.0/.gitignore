@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npz
+*.safetensors
+*.bin
+Models_9_finetuning/
+models_*/
+data/*.tsv
+data/*.csv
+emb/

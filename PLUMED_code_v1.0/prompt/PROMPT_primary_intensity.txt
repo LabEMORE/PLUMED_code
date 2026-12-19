@@ -1,0 +1,105 @@
+Generation prompt used for primary emotions and intensity variants (one call = one batch of 100 labelled utterances).
+Provided by the author who ran the generation. Column names in the released files: fine_label = emotionlabel1, mapped_label = emotionlabel2.
+------------------------------------------------------------------------------------------------------------------------
+
+Generate exactly 100 unique, natural, meaningful English sentences designed for emotion classification.
+Each sentence must express one clearly identifiable emotional state and must be labeled using the following format:
+[sentence],[emotionlabel1],[emotionlabel2]
+Valid emotion labels
+The emotionlabel2 field represents the primary emotion according to Plutchik's model:
+joy
+trust
+fear
+surprise
+sadness
+disgust
+anger
+anticipation
+The emotionlabel1 field represents the specific intensity or variant of the primary emotion:
+joy → serenity, joy, ecstasy
+trust → acceptance, trust, admiration
+fear → apprehension, fear, terror
+surprise → distraction, surprise, amazement
+sadness → pensiveness, sadness, grief
+disgust → boredom, disgust, loathing
+anger → annoyance, anger, rage
+anticipation → interest, anticipation, vigilance
+Distribution requirements
+Generate exactly 100 sentences.
+Distribute the sentences as evenly as possible across all 24 emotionlabel1 categories.
+Ensure the distribution is balanced across both emotionlabel1 and emotionlabel2
+Emotional clarity
+The emotion expressed in each sentence must be unambiguous from the sentence itself.
+The sentence should communicate the intended emotion and don't rely solely on explicit emotion words such as "happy," "sad," "angry," or "afraid." Whenever possible, communicate the emotion naturally through the situation or reaction.
+For intensity-based labels, make the intensity clearly distinguishable:
+serenity < joy < ecstasy
+acceptance < trust < admiration
+apprehension < fear < terror
+distraction < surprise < amazement
+pensiveness < sadness < grief
+boredom < disgust < loathing
+annoyance < anger < rage
+interest < anticipation < vigilance
+The distinction between adjacent intensities must be meaningful. Do not use the same emotional scenario and simply replace one adjective with a stronger one.
+Diversity requirements
+Maximize diversity across the dataset.
+Vary:
+topics and situations: relationships, friendship, family, work, study, travel, nature, health, technology, money, hobbies, celebrations, failures, achievements, conflicts, memories, uncertainty, everyday life, etc.
+sentence structures
+grammatical constructions
+sentence length
+vocabulary
+subjects and characters
+settings
+perspectives
+positive, negative, and neutral contexts where appropriate
+Do not repeatedly use the same sentence templates.
+Do not generate paraphrases of previous sentences.
+Avoid excessive use of:
+"I feel..."
+"She felt..."
+"He was..."
+"They were..."
+"I am..."
+"It made me..."
+Use a mixture of first person, third person, and impersonal constructions where natural.
+Semantic constraints
+Each sentence must:
+Be grammatically correct and natural English.
+Have a clear meaning.
+Express exactly one dominant emotion.
+Match the assigned emotionlabel1
+Match the corresponding emotionlabel2.
+Be meaningfully different from every other sentence.
+Dataset quality
+Treat the output as a dataset for machine-learning emotion classification.
+Therefore:
+do not make labels obvious only because the exact emotion word appears in the sentence
+avoid artificial or unnatural sentences
+avoid repetitive emotional expressions
+avoid stereotypical examples
+include realistic everyday situations
+ensure that the emotional signal comes primarily from semantic context
+make each sentence independently understandable without additional context
+Output format
+Output only the 100 labeled sentences.
+Use exactly one sentence per line.
+Do not use:
+numbering
+bullet points
+headings
+explanations
+quotation marks around sentences
+blank lines
+additional metadata
+The only allowed format is:
+sentence,emotionlabel1,emotionlabel2
+Before finalizing, internally verify that:
+there are exactly 100 lines
+every line contains exactly one sentence and two labels
+every label is valid
+every emotionlabel1 is paired with the correct emotionlabel2
+all 8 primary emotions are represented
+no two sentences are substantially similar
+the intended emotion and intensity are clearly distinguishable
+Begin generation now.

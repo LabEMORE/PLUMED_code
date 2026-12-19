@@ -1,0 +1,142 @@
+[
+  {
+    "tag": "xed_primary8",
+    "n": 13653,
+    "label_space": [
+      "anger",
+      "anticipation",
+      "disgust",
+      "fear",
+      "joy",
+      "sadness",
+      "surprise",
+      "trust"
+    ],
+    "restricted": false,
+    "gold_prior": {
+      "anger": 0.1751,
+      "anticipation": 0.1485,
+      "disgust": 0.1035,
+      "fear": 0.112,
+      "joy": 0.1261,
+      "sadness": 0.1118,
+      "surprise": 0.1046,
+      "trust": 0.1184
+    },
+    "uncorrected": {
+      "accuracy": 0.34029151102321836,
+      "macro_f1": 0.30960562946069264
+    },
+    "prior_shift": {
+      "accuracy": 0.33941258331502233,
+      "macro_f1": 0.29968064463557303
+    },
+    "oracle_marginal_matching": {
+      "accuracy": 0.36600014648795137,
+      "macro_f1": 0.35961361019856375,
+      "accuracy_95ci": [
+        0.3580147220391123,
+        0.37383908298542445
+      ],
+      "macro_f1_95ci": [
+        0.35146997060556234,
+        0.36765351993071155
+      ],
+      "fitted_bias": {
+        "anger": -0.52,
+        "anticipation": -0.189,
+        "disgust": 0.273,
+        "fear": 0.768,
+        "joy": 1.627,
+        "sadness": 0.507,
+        "surprise": 1.303,
+        "trust": -1.51
+      }
+    },
+    "oracle_per_class_f1": {
+      "anger": 0.3958,
+      "anticipation": 0.3891,
+      "disgust": 0.2838,
+      "fear": 0.3538,
+      "joy": 0.455,
+      "sadness": 0.3982,
+      "surprise": 0.229,
+      "trust": 0.3723
+    },
+    "predicted_marginal_uncorrected": {
+      "anger": 0.2445,
+      "anticipation": 0.1794,
+      "disgust": 0.0792,
+      "fear": 0.0579,
+      "joy": 0.0306,
+      "sadness": 0.0759,
+      "surprise": 0.0261,
+      "trust": 0.3064
+    }
+  },
+  {
+    "tag": "goemotions_strict6",
+    "n": 554,
+    "label_space": [
+      "anger",
+      "disgust",
+      "fear",
+      "joy",
+      "sadness",
+      "surprise"
+    ],
+    "restricted": true,
+    "gold_prior": {
+      "anger": 0.2365,
+      "disgust": 0.1372,
+      "fear": 0.1173,
+      "joy": 0.1679,
+      "sadness": 0.1841,
+      "surprise": 0.157
+    },
+    "uncorrected": {
+      "accuracy": 0.5108303249097473,
+      "macro_f1": 0.5150496324913943
+    },
+    "prior_shift": {
+      "accuracy": 0.5180505415162455,
+      "macro_f1": 0.5141577281122625
+    },
+    "oracle_marginal_matching": {
+      "accuracy": 0.572202166064982,
+      "macro_f1": 0.5709820811383522,
+      "accuracy_95ci": [
+        0.5324909747292419,
+        0.6119133574007221
+      ],
+      "macro_f1_95ci": [
+        0.5318526565643127,
+        0.611205275009759
+      ],
+      "fitted_bias": {
+        "anger": -0.621,
+        "disgust": -0.814,
+        "fear": 0.434,
+        "joy": 0.42,
+        "sadness": 0.468,
+        "surprise": 0.737
+      }
+    },
+    "oracle_per_class_f1": {
+      "anger": 0.5649,
+      "disgust": 0.4605,
+      "fear": 0.6308,
+      "joy": 0.6774,
+      "sadness": 0.598,
+      "surprise": 0.4943
+    },
+    "predicted_marginal_uncorrected": {
+      "anger": 0.3177,
+      "disgust": 0.2238,
+      "fear": 0.0884,
+      "joy": 0.1516,
+      "sadness": 0.1354,
+      "surprise": 0.083
+    }
+  }
+]

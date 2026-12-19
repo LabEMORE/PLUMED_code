@@ -1,0 +1,195 @@
+{
+  "run": {
+    "date": "2026-09-15 19:32:41",
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-136-generic-aarch64-with-glibc2.35",
+    "args": {
+      "model": "model",
+      "goemotions": "data/goemotions_test.tsv",
+      "xed": "data/xed_en_annotated.tsv",
+      "out": "results",
+      "label_order": null,
+      "max_length": 256,
+      "batch_size": 32,
+      "bootstrap": 1000,
+      "seed": 2026,
+      "limit": null,
+      "dry_run": false,
+      "time_budget": null
+    },
+    "label_order": [
+      "anger",
+      "anticipation",
+      "disgust",
+      "fear",
+      "joy",
+      "sadness",
+      "surprise",
+      "trust"
+    ]
+  },
+  "data_audit": {
+    "goemotions": {
+      "file": "data/goemotions_test.tsv",
+      "sha256": "0587b2dd8b27b97352adbfc3fb083d46005c8946657fdc2b1ca8b1cc7f1f8be4",
+      "n_rows": 5427,
+      "label_multiplicity": {
+        "1": 4590,
+        "2": 774,
+        "3": 61,
+        "4": 2
+      },
+      "single_label_source_distribution": {
+        "sadness": 102,
+        "admiration": 348,
+        "excitement": 57,
+        "gratitude": 260,
+        "neutral": 1606,
+        "remorse": 44,
+        "desire": 56,
+        "fear": 65,
+        "disapproval": 195,
+        "amusement": 186,
+        "curiosity": 176,
+        "optimism": 107,
+        "caring": 86,
+        "approval": 236,
+        "love": 160,
+        "disappointment": 88,
+        "annoyance": 194,
+        "confusion": 97,
+        "realization": 89,
+        "surprise": 87,
+        "anger": 131,
+        "disgust": 76,
+        "embarrassment": 23,
+        "nervousness": 12,
+        "joy": 93,
+        "pride": 7,
+        "relief": 7,
+        "grief": 2
+      },
+      "strict6": {
+        "mapping": {
+          "anger": "anger",
+          "disgust": "disgust",
+          "fear": "fear",
+          "joy": "joy",
+          "sadness": "sadness",
+          "surprise": "surprise"
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4036,
+          "multi_label": 837,
+          "eligible": 554
+        },
+        "per_source": {
+          "sadness": 102,
+          "fear": 65,
+          "surprise": 87,
+          "anger": 131,
+          "disgust": 76,
+          "joy": 93
+        },
+        "rows": 554
+      },
+      "intensity_variants": {
+        "mapping": {
+          "annoyance": "anger",
+          "grief": "sadness",
+          "admiration": "trust"
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4046,
+          "multi_label": 837,
+          "eligible": 544
+        },
+        "per_source": {
+          "admiration": 348,
+          "annoyance": 194,
+          "grief": 2
+        },
+        "rows": 544
+      },
+      "dyads": {
+        "mapping": {
+          "love": [
+            "joy",
+            "trust"
+          ],
+          "disapproval": [
+            "surprise",
+            "sadness"
+          ],
+          "remorse": [
+            "sadness",
+            "disgust"
+          ],
+          "optimism": [
+            "anticipation",
+            "joy"
+          ]
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4084,
+          "multi_label": 837,
+          "duplicate_text_dropped": 1,
+          "eligible": 505
+        },
+        "per_source": {
+          "remorse": 44,
+          "disapproval": 195,
+          "optimism": 107,
+          "love": 159
+        },
+        "rows": 505
+      }
+    },
+    "xed": {
+      "file": "data/xed_en_annotated.tsv",
+      "sha256": "26ac0254fbdb8b09cf2b00d44041d9084ece31bd200ae7c0e0662fbd8b037d98",
+      "n_rows": 17528,
+      "label_multiplicity": {
+        "1": 13655,
+        "3": 710,
+        "2": 3024,
+        "4": 117,
+        "6": 9,
+        "5": 12,
+        "7": 1
+      },
+      "primary8": {
+        "mapping": {
+          "anger": "anger",
+          "anticipation": "anticipation",
+          "disgust": "disgust",
+          "fear": "fear",
+          "joy": "joy",
+          "sadness": "sadness",
+          "surprise": "surprise",
+          "trust": "trust"
+        },
+        "audit": {
+          "raw_rows": 17528,
+          "multi_label": 3873,
+          "duplicate_text_dropped": 2,
+          "eligible": 13653
+        },
+        "per_source": {
+          "anger": 2390,
+          "anticipation": 2028,
+          "disgust": 1413,
+          "fear": 1529,
+          "joy": 1721,
+          "sadness": 1527,
+          "surprise": 1428,
+          "trust": 1617
+        },
+        "rows": 13653
+      }
+    }
+  }
+}

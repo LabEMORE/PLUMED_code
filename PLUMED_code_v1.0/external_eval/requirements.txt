@@ -1,0 +1,7 @@
+numpy
+scikit-learn
+matplotlib
+torch
+transformers==4.48.2
+datasets>=3,<5
+huggingface_hub>=0.25,<1

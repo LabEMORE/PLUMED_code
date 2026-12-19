@@ -1,0 +1,280 @@
+{
+  "goemotions": {
+    "file": "data/goemotions_test.tsv",
+    "sha256": "0587b2dd8b27b97352adbfc3fb083d46005c8946657fdc2b1ca8b1cc7f1f8be4",
+    "n_rows": 5427,
+    "label_multiplicity": {
+      "1": 4590,
+      "2": 774,
+      "3": 61,
+      "4": 2
+    },
+    "single_label_source_distribution": {
+      "sadness": 102,
+      "admiration": 348,
+      "excitement": 57,
+      "gratitude": 260,
+      "neutral": 1606,
+      "remorse": 44,
+      "desire": 56,
+      "fear": 65,
+      "disapproval": 195,
+      "amusement": 186,
+      "curiosity": 176,
+      "optimism": 107,
+      "caring": 86,
+      "approval": 236,
+      "love": 160,
+      "disappointment": 88,
+      "annoyance": 194,
+      "confusion": 97,
+      "realization": 89,
+      "surprise": 87,
+      "anger": 131,
+      "disgust": 76,
+      "embarrassment": 23,
+      "nervousness": 12,
+      "joy": 93,
+      "pride": 7,
+      "relief": 7,
+      "grief": 2
+    },
+    "strict6": {
+      "mapping": {
+        "anger": "anger",
+        "disgust": "disgust",
+        "fear": "fear",
+        "joy": "joy",
+        "sadness": "sadness",
+        "surprise": "surprise"
+      },
+      "audit": {
+        "raw_rows": 5427,
+        "label_not_in_mapping": 4036,
+        "multi_label": 837,
+        "eligible": 554
+      },
+      "per_source": {
+        "sadness": 102,
+        "fear": 65,
+        "surprise": 87,
+        "anger": 131,
+        "disgust": 76,
+        "joy": 93
+      },
+      "rows": 554
+    },
+    "intensity_variants": {
+      "mapping": {
+        "annoyance": "anger",
+        "grief": "sadness",
+        "admiration": "trust"
+      },
+      "audit": {
+        "raw_rows": 5427,
+        "label_not_in_mapping": 4046,
+        "multi_label": 837,
+        "eligible": 544
+      },
+      "per_source": {
+        "admiration": 348,
+        "annoyance": 194,
+        "grief": 2
+      },
+      "rows": 544
+    },
+    "dyads": {
+      "mapping": {
+        "love": [
+          "joy",
+          "trust"
+        ],
+        "disapproval": [
+          "surprise",
+          "sadness"
+        ],
+        "remorse": [
+          "sadness",
+          "disgust"
+        ],
+        "optimism": [
+          "anticipation",
+          "joy"
+        ]
+      },
+      "audit": {
+        "raw_rows": 5427,
+        "label_not_in_mapping": 4084,
+        "multi_label": 837,
+        "duplicate_text_dropped": 1,
+        "eligible": 505
+      },
+      "per_source": {
+        "remorse": 44,
+        "disapproval": 195,
+        "optimism": 107,
+        "love": 159
+      },
+      "rows": 505
+    }
+  },
+  "xed": {
+    "file": "data/xed_en_annotated.tsv",
+    "sha256": "26ac0254fbdb8b09cf2b00d44041d9084ece31bd200ae7c0e0662fbd8b037d98",
+    "n_rows": 17528,
+    "label_multiplicity": {
+      "1": 13655,
+      "3": 710,
+      "2": 3024,
+      "4": 117,
+      "6": 9,
+      "5": 12,
+      "7": 1
+    },
+    "primary8": {
+      "mapping": {
+        "anger": "anger",
+        "anticipation": "anticipation",
+        "disgust": "disgust",
+        "fear": "fear",
+        "joy": "joy",
+        "sadness": "sadness",
+        "surprise": "surprise",
+        "trust": "trust"
+      },
+      "audit": {
+        "raw_rows": 17528,
+        "multi_label": 3873,
+        "duplicate_text_dropped": 2,
+        "eligible": 13653
+      },
+      "per_source": {
+        "anger": 2390,
+        "anticipation": 2028,
+        "disgust": 1413,
+        "fear": 1529,
+        "joy": 1721,
+        "sadness": 1527,
+        "surprise": 1428,
+        "trust": 1617
+      },
+      "rows": 13653
+    }
+  }
+}
+  8/8  1s
+Smoke test: {
+ "agreement": 1.0,
+ "items": [
+  {
+   "expected": "anger",
+   "predicted": "anger",
+   "text": "I am so furious at you, get out of my sight right now!"
+  },
+  {
+   "expected": "anticipation",
+   "predicted": "anticipation",
+   "text": "I can't wait for tomorrow, the concert is finally happening!"
+  },
+  {
+   "expected": "disgust",
+   "predicted": "disgust",
+   "text": "That rotten smell from the fridge makes me want to vomit."
+  },
+  {
+   "expected": "fear",
+   "predicted": "fear",
+   "text": "Someone is following me in the dark and I am terrified."
+  },
+  {
+   "expected": "joy",
+   "predicted": "joy",
+   "text": "We laughed all afternoon, what a wonderful day!"
+  },
+  {
+   "expected": "sadness",
+   "predicted": "sadness",
+   "text": "I miss her so much since she passed away."
+  },
+  {
+   "expected": "surprise",
+   "predicted": "surprise",
+   "text": "Wow, I did not expect to see you here at all!"
+  },
+  {
+   "expected": "trust",
+   "predicted": "trust",
+   "text": "I know I can always count on you, my friend."
+  }
+ ]
+}
+
+== goemotions/strict6: 554 texts
+  loaded cached logits
+
+== goemotions/intensity: 544 texts
+  loaded cached logits
+
+== goemotions/dyads: 505 texts
+  loaded cached logits
+
+== xed/primary8: 13653 texts
+  loaded cached logits
+# External zero-shot evaluation of the Plutchik primary head
+
+Run: 2026-09-15 19:32:41 — model: `model`
+
+### GoEmotions — strict (6 identically named primaries)
+
+N = 554; gold labels = anger, disgust, fear, joy, sadness, surprise
+
+| Setting | Acc | Macro-F1 | Weighted-F1 | Macro-P | Macro-R | Acc 95% CI |
+|---|---:|---:|---:|---:|---:|---|
+| all_eight_outputs | 0.3899 | 0.4445 | 0.4404 | 0.5952 | 0.3910 | [0.3538, 0.4278] |
+| restricted_to_target_labels | 0.5108 | 0.5150 | 0.5106 | 0.5547 | 0.5100 | [0.4711, 0.5505] |
+| baseline: majority (anger) | 0.2365 | 0.0637 | 0.0904 | | | |
+| baseline: uniform random | 0.1661 | 0.1650 | 0.1663 | | | |
+
+Per-class F1 (all_eight_outputs): anger=0.466 (n=131), disgust=0.457 (n=76), fear=0.614 (n=65), joy=0.422 (n=93), sadness=0.497 (n=102), surprise=0.211 (n=87)
+
+### GoEmotions — extended (strict6 + intensity variants mapped to primaries; 7 primaries)
+
+N = 1098; gold labels = anger, disgust, fear, joy, sadness, surprise, trust
+
+| Setting | Acc | Macro-F1 | Weighted-F1 | Macro-P | Macro-R | Acc 95% CI |
+|---|---:|---:|---:|---:|---:|---|
+| all_eight_outputs | 0.4727 | 0.4324 | 0.4950 | 0.4759 | 0.4229 | [0.4444, 0.5000] |
+| restricted_to_target_labels | 0.5082 | 0.4483 | 0.5105 | 0.4617 | 0.4600 | [0.4809, 0.5355] |
+| baseline: majority (trust) | 0.3169 | 0.0688 | 0.1526 | | | |
+| baseline: uniform random | 0.1375 | 0.1219 | 0.1535 | | | |
+
+Per-class F1 (all_eight_outputs): anger=0.553 (n=325), disgust=0.357 (n=76), fear=0.569 (n=65), joy=0.307 (n=93), sadness=0.460 (n=104), surprise=0.186 (n=87), trust=0.595 (n=348)
+
+Intensity variants (all_eight_outputs): admiration→trust: acc=0.580 (n=348); annoyance→anger: acc=0.510 (n=194); grief→sadness: acc=1.000 (n=2)
+
+### GoEmotions — Plutchik dyads (lenient: predicted primary ∈ dyad components; chance = 0.25)
+
+| Dyad | Components | N | Hit rate |
+|---|---|---:|---:|
+| disapproval | surprise+sadness | 195 | 0.0769 |
+| love | joy+trust | 159 | 0.5723 |
+| optimism | anticipation+joy | 107 | 0.2804 |
+| remorse | sadness+disgust | 44 | 0.2273 |
+| **overall** | | 505 | 0.2891 |
+
+### XED (English) — 8 Plutchik primaries
+
+N = 13653; gold labels = anger, anticipation, disgust, fear, joy, sadness, surprise, trust
+
+| Setting | Acc | Macro-F1 | Weighted-F1 | Macro-P | Macro-R | Acc 95% CI |
+|---|---:|---:|---:|---:|---:|---|
+| all_eight_outputs | 0.3403 | 0.3096 | 0.3206 | 0.3875 | 0.3227 | [0.3328, 0.3475] |
+| baseline: majority (anger) | 0.1751 | 0.0372 | 0.0522 | | | |
+| baseline: uniform random | 0.1285 | 0.1276 | 0.1295 | | | |
+
+Per-class F1 (all_eight_outputs): anger=0.416 (n=2390), anticipation=0.403 (n=2028), disgust=0.263 (n=1413), fear=0.305 (n=1529), joy=0.232 (n=1721), sadness=0.376 (n=1527), surprise=0.128 (n=1428), trust=0.354 (n=1617)
+
+
+real	1m11.621s
+user	1m11.675s
+sys	0m0.709s

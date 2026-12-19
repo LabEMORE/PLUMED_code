@@ -1,0 +1,9 @@
+# rows=gold:anger|anticipation|disgust|fear|joy|sadness|surprise|trust cols=pred:anger|anticipation|disgust|fear|joy|sadness|surprise|trust
+1191,283,204,101,15,70,38,488
+253,902,72,58,72,86,37,548
+574,116,328,51,14,58,32,240
+406,284,79,354,11,94,59,242
+117,192,34,17,248,69,36,1008
+364,85,202,85,18,482,26,265
+251,353,126,97,27,95,114,365
+182,234,37,28,13,82,14,1027

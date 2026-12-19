@@ -1,0 +1,204 @@
+{
+ "n": 800,
+ "chance": 0.125,
+ "A_t5_name": 0.60625,
+ "B_head_sum": 0.46875,
+ "C_thesis_rule": 0.5125,
+ "C_detected_share": 0.705,
+ "C_precision_when_detected": 0.7269503546099291,
+ "D_product": 0.495,
+ "top1_primary_in_components": 0.54375,
+ "chance_components": 0.25,
+ "A_macro_f1": 0.5748668502555018,
+ "A_per_dyad_recall": {
+  "love": 0.21,
+  "submission": 0.5,
+  "awe": 0.43,
+  "disapproval": 0.16,
+  "remorse": 1.0,
+  "contempt": 0.92,
+  "aggressiveness": 0.65,
+  "optimism": 0.98
+ },
+ "B_macro_f1": 0.42798447998209543,
+ "B_per_dyad_recall": {
+  "love": 0.82,
+  "submission": 0.19,
+  "awe": 0.67,
+  "disapproval": 0.0,
+  "remorse": 0.43,
+  "contempt": 1.0,
+  "aggressiveness": 0.44,
+  "optimism": 0.2
+ },
+ "D_macro_f1": 0.4545545102365033,
+ "D_per_dyad_recall": {
+  "love": 0.83,
+  "submission": 0.23,
+  "awe": 0.64,
+  "disapproval": 0.0,
+  "remorse": 0.44,
+  "contempt": 1.0,
+  "aggressiveness": 0.61,
+  "optimism": 0.21
+ },
+ "top1_in_components_per_dyad": {
+  "love": 0.8,
+  "submission": 0.23,
+  "awe": 0.72,
+  "disapproval": 0.06,
+  "remorse": 0.44,
+  "contempt": 1.0,
+  "aggressiveness": 0.88,
+  "optimism": 0.22
+ },
+ "top1_primary_distribution_per_dyad": {
+  "love": {
+   "anger": 4,
+   "anticipation": 1,
+   "fear": 1,
+   "joy": 8,
+   "sadness": 14,
+   "trust": 72
+  },
+  "submission": {
+   "anger": 61,
+   "anticipation": 1,
+   "disgust": 6,
+   "fear": 10,
+   "sadness": 9,
+   "trust": 13
+  },
+  "awe": {
+   "anticipation": 1,
+   "fear": 45,
+   "joy": 13,
+   "sadness": 9,
+   "surprise": 27,
+   "trust": 5
+  },
+  "disapproval": {
+   "anger": 42,
+   "anticipation": 5,
+   "disgust": 39,
+   "fear": 1,
+   "sadness": 2,
+   "surprise": 4,
+   "trust": 7
+  },
+  "remorse": {
+   "anger": 51,
+   "disgust": 2,
+   "sadness": 42,
+   "surprise": 1,
+   "trust": 4
+  },
+  "contempt": {
+   "anger": 40,
+   "disgust": 60
+  },
+  "aggressiveness": {
+   "anger": 77,
+   "anticipation": 11,
+   "sadness": 1,
+   "trust": 11
+  },
+  "optimism": {
+   "anticipation": 17,
+   "joy": 5,
+   "trust": 78
+  }
+ },
+ "confusion_B": [
+  [
+   82,
+   0,
+   0,
+   3,
+   9,
+   2,
+   2,
+   2
+  ],
+  [
+   4,
+   19,
+   1,
+   1,
+   8,
+   54,
+   13,
+   0
+  ],
+  [
+   11,
+   4,
+   67,
+   5,
+   6,
+   0,
+   0,
+   7
+  ],
+  [
+   0,
+   7,
+   6,
+   0,
+   6,
+   73,
+   8,
+   0
+  ],
+  [
+   1,
+   4,
+   1,
+   0,
+   43,
+   48,
+   3,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   100,
+   0,
+   0
+  ],
+  [
+   0,
+   10,
+   0,
+   0,
+   1,
+   45,
+   44,
+   0
+  ],
+  [
+   69,
+   11,
+   0,
+   0,
+   0,
+   0,
+   0,
+   20
+  ]
+ ],
+ "dyads": [
+  "love",
+  "submission",
+  "awe",
+  "disapproval",
+  "remorse",
+  "contempt",
+  "aggressiveness",
+  "optimism"
+ ]
+}

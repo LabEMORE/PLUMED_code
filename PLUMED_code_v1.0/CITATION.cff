@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this code or the corpus, please cite the paper below."
+type: software
+title: "PLUMED — Plutchik LLM Utterances with Multi-level Emotion Data: code and evaluation"
+authors:
+  - family-names: Amici
+    given-names: Marco
+  - family-names: Polticchia
+    given-names: Mattia
+    orcid: https://orcid.org/0009-0005-6175-9832
+  - family-names: Florindi
+    given-names: Emanuele
+    orcid: https://orcid.org/0009-0002-5420-0326
+  - family-names: Franzoni
+    given-names: Valentina
+    orcid: https://orcid.org/0000-0002-2972-7188
+license: CC-BY-NC-SA-4.0
+repository-code: https://github.com/LabEMORE/PLUMED_code
+identifiers:
+  - type: doi
+    value: 10.21227/7e3x-xy44
+    description: "IEEE DataPort DOI of the dataset"
+
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Amici
+      given-names: Marco
+    - family-names: Polticchia
+      given-names: Mattia
+    - family-names: Florindi
+      given-names: Emanuele
+    - family-names: Franzoni
+      given-names: Valentina
+  title: "PLUMED, A Synthetic Plutchik-Grounded Corpus for Fine-Grained Emotion Recognition in Text"
+  journal: "Neural Computing and Applications"
+  year: 2026
+  doi: 10.1007/s00521-026-12735-3
+
+references:
+  - type: dataset
+    authors:
+      - family-names: Amici
+        given-names: Marco
+      - family-names: Polticchia
+        given-names: Mattia
+      - family-names: Florindi
+        given-names: Emanuele
+      - family-names: Franzoni
+        given-names: Valentina
+    title: "Plutchik Llm Utterances Multi-level Emotions Dataset (PLUMED)"
+    publisher:
+      name: IEEE Dataport
+    date-released: 2026-11-26
+    doi: 10.21227/7e3x-xy44

@@ -1,0 +1,1605 @@
+{
+  "run": {
+    "date": "2026-09-15 19:32:41",
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-136-generic-aarch64-with-glibc2.35",
+    "args": {
+      "model": "model",
+      "goemotions": "data/goemotions_test.tsv",
+      "xed": "data/xed_en_annotated.tsv",
+      "out": "results",
+      "label_order": null,
+      "max_length": 256,
+      "batch_size": 32,
+      "bootstrap": 1000,
+      "seed": 2026,
+      "limit": null,
+      "dry_run": false,
+      "time_budget": null
+    },
+    "label_order": [
+      "anger",
+      "anticipation",
+      "disgust",
+      "fear",
+      "joy",
+      "sadness",
+      "surprise",
+      "trust"
+    ],
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.2",
+    "sklearn": "1.7.2",
+    "threads": 2,
+    "model_dir": "model",
+    "model_config": {
+      "_name_or_path": "model",
+      "architectures": [
+        "RobertaForSequenceClassification"
+      ],
+      "num_labels": null,
+      "max_position_embeddings": 514
+    },
+    "weight_sha256": {
+      "model.safetensors": "bcdf48bbb2550d40225dfad1de9c447737d46d4a0c50034e9b1b44eaa1c8fe2c"
+    },
+    "classifier_pth_matches_safetensors_head": {
+      "tensors_compared": 4,
+      "all_equal": true
+    }
+  },
+  "data_audit": {
+    "goemotions": {
+      "file": "data/goemotions_test.tsv",
+      "sha256": "0587b2dd8b27b97352adbfc3fb083d46005c8946657fdc2b1ca8b1cc7f1f8be4",
+      "n_rows": 5427,
+      "label_multiplicity": {
+        "1": 4590,
+        "2": 774,
+        "3": 61,
+        "4": 2
+      },
+      "single_label_source_distribution": {
+        "sadness": 102,
+        "admiration": 348,
+        "excitement": 57,
+        "gratitude": 260,
+        "neutral": 1606,
+        "remorse": 44,
+        "desire": 56,
+        "fear": 65,
+        "disapproval": 195,
+        "amusement": 186,
+        "curiosity": 176,
+        "optimism": 107,
+        "caring": 86,
+        "approval": 236,
+        "love": 160,
+        "disappointment": 88,
+        "annoyance": 194,
+        "confusion": 97,
+        "realization": 89,
+        "surprise": 87,
+        "anger": 131,
+        "disgust": 76,
+        "embarrassment": 23,
+        "nervousness": 12,
+        "joy": 93,
+        "pride": 7,
+        "relief": 7,
+        "grief": 2
+      },
+      "strict6": {
+        "mapping": {
+          "anger": "anger",
+          "disgust": "disgust",
+          "fear": "fear",
+          "joy": "joy",
+          "sadness": "sadness",
+          "surprise": "surprise"
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4036,
+          "multi_label": 837,
+          "eligible": 554
+        },
+        "per_source": {
+          "sadness": 102,
+          "fear": 65,
+          "surprise": 87,
+          "anger": 131,
+          "disgust": 76,
+          "joy": 93
+        },
+        "rows": 554
+      },
+      "intensity_variants": {
+        "mapping": {
+          "annoyance": "anger",
+          "grief": "sadness",
+          "admiration": "trust"
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4046,
+          "multi_label": 837,
+          "eligible": 544
+        },
+        "per_source": {
+          "admiration": 348,
+          "annoyance": 194,
+          "grief": 2
+        },
+        "rows": 544
+      },
+      "dyads": {
+        "mapping": {
+          "love": [
+            "joy",
+            "trust"
+          ],
+          "disapproval": [
+            "surprise",
+            "sadness"
+          ],
+          "remorse": [
+            "sadness",
+            "disgust"
+          ],
+          "optimism": [
+            "anticipation",
+            "joy"
+          ]
+        },
+        "audit": {
+          "raw_rows": 5427,
+          "label_not_in_mapping": 4084,
+          "multi_label": 837,
+          "duplicate_text_dropped": 1,
+          "eligible": 505
+        },
+        "per_source": {
+          "remorse": 44,
+          "disapproval": 195,
+          "optimism": 107,
+          "love": 159
+        },
+        "rows": 505
+      }
+    },
+    "xed": {
+      "file": "data/xed_en_annotated.tsv",
+      "sha256": "26ac0254fbdb8b09cf2b00d44041d9084ece31bd200ae7c0e0662fbd8b037d98",
+      "n_rows": 17528,
+      "label_multiplicity": {
+        "1": 13655,
+        "3": 710,
+        "2": 3024,
+        "4": 117,
+        "6": 9,
+        "5": 12,
+        "7": 1
+      },
+      "primary8": {
+        "mapping": {
+          "anger": "anger",
+          "anticipation": "anticipation",
+          "disgust": "disgust",
+          "fear": "fear",
+          "joy": "joy",
+          "sadness": "sadness",
+          "surprise": "surprise",
+          "trust": "trust"
+        },
+        "audit": {
+          "raw_rows": 17528,
+          "multi_label": 3873,
+          "duplicate_text_dropped": 2,
+          "eligible": 13653
+        },
+        "per_source": {
+          "anger": 2390,
+          "anticipation": 2028,
+          "disgust": 1413,
+          "fear": 1529,
+          "joy": 1721,
+          "sadness": 1527,
+          "surprise": 1428,
+          "trust": 1617
+        },
+        "rows": 13653
+      }
+    }
+  },
+  "label_order_smoke_test": {
+    "agreement": 1.0,
+    "items": [
+      {
+        "expected": "anger",
+        "predicted": "anger",
+        "text": "I am so furious at you, get out of my sight right now!"
+      },
+      {
+        "expected": "anticipation",
+        "predicted": "anticipation",
+        "text": "I can't wait for tomorrow, the concert is finally happening!"
+      },
+      {
+        "expected": "disgust",
+        "predicted": "disgust",
+        "text": "That rotten smell from the fridge makes me want to vomit."
+      },
+      {
+        "expected": "fear",
+        "predicted": "fear",
+        "text": "Someone is following me in the dark and I am terrified."
+      },
+      {
+        "expected": "joy",
+        "predicted": "joy",
+        "text": "We laughed all afternoon, what a wonderful day!"
+      },
+      {
+        "expected": "sadness",
+        "predicted": "sadness",
+        "text": "I miss her so much since she passed away."
+      },
+      {
+        "expected": "surprise",
+        "predicted": "surprise",
+        "text": "Wow, I did not expect to see you here at all!"
+      },
+      {
+        "expected": "trust",
+        "predicted": "trust",
+        "text": "I know I can always count on you, my friend."
+      }
+    ]
+  },
+  "results": {
+    "goemotions_strict6": {
+      "n": 554,
+      "target_labels": [
+        "anger",
+        "disgust",
+        "fear",
+        "joy",
+        "sadness",
+        "surprise"
+      ],
+      "class_counts": {
+        "sadness": 102,
+        "fear": 65,
+        "surprise": 87,
+        "anger": 131,
+        "disgust": 76,
+        "joy": 93
+      },
+      "baselines": {
+        "majority_class": {
+          "n": 554,
+          "accuracy": 0.2364620938628159,
+          "macro_f1": 0.06374695863746958,
+          "weighted_f1": 0.09044243590081426,
+          "macro_precision": 0.03941034897713598,
+          "macro_recall": 0.16666666666666666,
+          "label": "anger"
+        },
+        "uniform_random": {
+          "n": 554,
+          "accuracy": 0.16606498194945848,
+          "macro_f1": 0.16496632436905057,
+          "weighted_f1": 0.16632689405458054,
+          "macro_precision": 0.1660463370982003,
+          "macro_recall": 0.16937864293336072
+        }
+      },
+      "settings": {
+        "all_eight_outputs": {
+          "n": 554,
+          "accuracy": 0.3898916967509025,
+          "macro_f1": 0.4444741034903763,
+          "weighted_f1": 0.4403893326414153,
+          "macro_precision": 0.5951609347442681,
+          "macro_recall": 0.39103489879950404,
+          "bootstrap_95ci": {
+            "accuracy": [
+              0.35379061371841153,
+              0.427797833935018
+            ],
+            "macro_f1": [
+              0.40328118896915965,
+              0.4840689593353441
+            ],
+            "weighted_f1": [
+              0.39988166074525877,
+              0.4789180954652998
+            ],
+            "macro_precision": [
+              0.5468940123960861,
+              0.6464756601031827
+            ],
+            "macro_recall": [
+              0.3521744353448917,
+              0.4295413511469586
+            ]
+          },
+          "per_class": {
+            "anger": {
+              "precision": 0.45925925925925926,
+              "recall": 0.4732824427480916,
+              "f1-score": 0.46616541353383456,
+              "support": 131.0
+            },
+            "disgust": {
+              "precision": 0.38392857142857145,
+              "recall": 0.5657894736842105,
+              "f1-score": 0.4574468085106383,
+              "support": 76.0
+            },
+            "fear": {
+              "precision": 0.8611111111111112,
+              "recall": 0.47692307692307695,
+              "f1-score": 0.6138613861386139,
+              "support": 65.0
+            },
+            "joy": {
+              "precision": 0.7714285714285715,
+              "recall": 0.2903225806451613,
+              "f1-score": 0.421875,
+              "support": 93.0
+            },
+            "sadness": {
+              "precision": 0.6507936507936508,
+              "recall": 0.4019607843137255,
+              "f1-score": 0.49696969696969695,
+              "support": 102.0
+            },
+            "surprise": {
+              "precision": 0.4444444444444444,
+              "recall": 0.13793103448275862,
+              "f1-score": 0.21052631578947367,
+              "support": 87.0
+            },
+            "micro avg": {
+              "precision": 0.5294117647058824,
+              "recall": 0.3898916967509025,
+              "f1-score": 0.4490644490644491,
+              "support": 554.0
+            },
+            "macro avg": {
+              "precision": 0.5951609347442681,
+              "recall": 0.39103489879950404,
+              "f1-score": 0.4444741034903763,
+              "support": 554.0
+            },
+            "weighted avg": {
+              "precision": 0.5814155826791206,
+              "recall": 0.3898916967509025,
+              "f1-score": 0.4403893326414153,
+              "support": 554.0
+            }
+          },
+          "confusion_rows_gold": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_cols_pred": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion": [
+            [
+              62,
+              5,
+              26,
+              3,
+              1,
+              3,
+              8,
+              23
+            ],
+            [
+              16,
+              4,
+              43,
+              1,
+              0,
+              6,
+              2,
+              4
+            ],
+            [
+              11,
+              8,
+              9,
+              31,
+              0,
+              2,
+              1,
+              3
+            ],
+            [
+              10,
+              9,
+              2,
+              0,
+              27,
+              3,
+              2,
+              40
+            ],
+            [
+              22,
+              1,
+              18,
+              1,
+              4,
+              41,
+              2,
+              13
+            ],
+            [
+              14,
+              17,
+              14,
+              0,
+              3,
+              8,
+              12,
+              19
+            ]
+          ],
+          "top_confusions": [
+            {
+              "gold": "joy",
+              "pred": "trust",
+              "n": 40
+            },
+            {
+              "gold": "anger",
+              "pred": "disgust",
+              "n": 26
+            },
+            {
+              "gold": "anger",
+              "pred": "trust",
+              "n": 23
+            },
+            {
+              "gold": "sadness",
+              "pred": "anger",
+              "n": 22
+            },
+            {
+              "gold": "surprise",
+              "pred": "trust",
+              "n": 19
+            },
+            {
+              "gold": "sadness",
+              "pred": "disgust",
+              "n": 18
+            },
+            {
+              "gold": "surprise",
+              "pred": "anticipation",
+              "n": 17
+            },
+            {
+              "gold": "disgust",
+              "pred": "anger",
+              "n": 16
+            }
+          ]
+        },
+        "restricted_to_target_labels": {
+          "n": 554,
+          "accuracy": 0.5108303249097473,
+          "macro_f1": 0.5150496324913943,
+          "weighted_f1": 0.5106046989839841,
+          "macro_precision": 0.554694342673956,
+          "macro_recall": 0.5099939812519276,
+          "bootstrap_95ci": {
+            "accuracy": [
+              0.4711191335740072,
+              0.5505415162454874
+            ],
+            "macro_f1": [
+              0.4717542206886543,
+              0.5532745922141897
+            ],
+            "weighted_f1": [
+              0.4678493130012419,
+              0.5490460360077991
+            ],
+            "macro_precision": [
+              0.5126061883445694,
+              0.5998070230434979
+            ],
+            "macro_recall": [
+              0.46902849149847636,
+              0.5500447733170689
+            ]
+          },
+          "per_class": {
+            "anger": {
+              "precision": 0.4375,
+              "recall": 0.5877862595419847,
+              "f1-score": 0.501628664495114,
+              "support": 131.0
+            },
+            "disgust": {
+              "precision": 0.3709677419354839,
+              "recall": 0.6052631578947368,
+              "f1-score": 0.46,
+              "support": 76.0
+            },
+            "fear": {
+              "precision": 0.7551020408163265,
+              "recall": 0.5692307692307692,
+              "f1-score": 0.6491228070175439,
+              "support": 65.0
+            },
+            "joy": {
+              "precision": 0.6428571428571429,
+              "recall": 0.5806451612903226,
+              "f1-score": 0.6101694915254238,
+              "support": 93.0
+            },
+            "sadness": {
+              "precision": 0.6,
+              "recall": 0.4411764705882353,
+              "f1-score": 0.5084745762711864,
+              "support": 102.0
+            },
+            "surprise": {
+              "precision": 0.5217391304347826,
+              "recall": 0.27586206896551724,
+              "f1-score": 0.3609022556390977,
+              "support": 87.0
+            },
+            "accuracy": 0.5108303249097473,
+            "macro avg": {
+              "precision": 0.554694342673956,
+              "recall": 0.5099939812519276,
+              "f1-score": 0.5150496324913943,
+              "support": 554.0
+            },
+            "weighted avg": {
+              "precision": 0.5432575806384446,
+              "recall": 0.5108303249097473,
+              "f1-score": 0.5106046989839841,
+              "support": 554.0
+            }
+          },
+          "confusion_rows_gold": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_cols_pred": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion": [
+            [
+              77,
+              0,
+              30,
+              4,
+              7,
+              5,
+              8,
+              0
+            ],
+            [
+              19,
+              0,
+              46,
+              3,
+              0,
+              6,
+              2,
+              0
+            ],
+            [
+              13,
+              0,
+              9,
+              37,
+              1,
+              4,
+              1,
+              0
+            ],
+            [
+              19,
+              0,
+              6,
+              1,
+              54,
+              5,
+              8,
+              0
+            ],
+            [
+              27,
+              0,
+              18,
+              2,
+              7,
+              45,
+              3,
+              0
+            ],
+            [
+              21,
+              0,
+              15,
+              2,
+              15,
+              10,
+              24,
+              0
+            ]
+          ],
+          "top_confusions": [
+            {
+              "gold": "anger",
+              "pred": "disgust",
+              "n": 30
+            },
+            {
+              "gold": "sadness",
+              "pred": "anger",
+              "n": 27
+            },
+            {
+              "gold": "surprise",
+              "pred": "anger",
+              "n": 21
+            },
+            {
+              "gold": "disgust",
+              "pred": "anger",
+              "n": 19
+            },
+            {
+              "gold": "joy",
+              "pred": "anger",
+              "n": 19
+            },
+            {
+              "gold": "sadness",
+              "pred": "disgust",
+              "n": 18
+            },
+            {
+              "gold": "surprise",
+              "pred": "disgust",
+              "n": 15
+            },
+            {
+              "gold": "surprise",
+              "pred": "joy",
+              "n": 15
+            }
+          ]
+        }
+      },
+      "note": "GoEmotions labels with identical names to Plutchik primaries; single-label items only"
+    },
+    "goemotions_extended7": {
+      "n": 1098,
+      "target_labels": [
+        "anger",
+        "disgust",
+        "fear",
+        "joy",
+        "sadness",
+        "surprise",
+        "trust"
+      ],
+      "class_counts": {
+        "sadness": 104,
+        "fear": 65,
+        "surprise": 87,
+        "anger": 325,
+        "disgust": 76,
+        "joy": 93,
+        "trust": 348
+      },
+      "baselines": {
+        "majority_class": {
+          "n": 1098,
+          "accuracy": 0.31693989071038253,
+          "macro_f1": 0.06876111440426794,
+          "weighted_f1": 0.1525519805908895,
+          "macro_precision": 0.04527712724434036,
+          "macro_recall": 0.14285714285714285,
+          "label": "trust"
+        },
+        "uniform_random": {
+          "n": 1098,
+          "accuracy": 0.13752276867030966,
+          "macro_f1": 0.1219070197621354,
+          "weighted_f1": 0.15347231767268776,
+          "macro_precision": 0.13749488503955237,
+          "macro_recall": 0.13663747372195353
+        }
+      },
+      "settings": {
+        "all_eight_outputs": {
+          "n": 1098,
+          "accuracy": 0.4726775956284153,
+          "macro_f1": 0.4323812564419663,
+          "weighted_f1": 0.4950002344371774,
+          "macro_precision": 0.47585290601911984,
+          "macro_recall": 0.42289601281375766,
+          "bootstrap_95ci": {
+            "accuracy": [
+              0.4444444444444444,
+              0.5
+            ],
+            "macro_f1": [
+              0.39796340467578184,
+              0.46516649765832374
+            ],
+            "weighted_f1": [
+              0.4657790061440094,
+              0.5219058789878135
+            ],
+            "macro_precision": [
+              0.43867936435803445,
+              0.5113701606390261
+            ],
+            "macro_recall": [
+              0.38883790659265605,
+              0.45726206283763654
+            ]
+          },
+          "per_class": {
+            "anger": {
+              "precision": 0.6264591439688716,
+              "recall": 0.49538461538461537,
+              "f1-score": 0.5532646048109966,
+              "support": 325.0
+            },
+            "disgust": {
+              "precision": 0.2606060606060606,
+              "recall": 0.5657894736842105,
+              "f1-score": 0.35684647302904565,
+              "support": 76.0
+            },
+            "fear": {
+              "precision": 0.7045454545454546,
+              "recall": 0.47692307692307695,
+              "f1-score": 0.5688073394495413,
+              "support": 65.0
+            },
+            "joy": {
+              "precision": 0.3253012048192771,
+              "recall": 0.2903225806451613,
+              "f1-score": 0.3068181818181818,
+              "support": 93.0
+            },
+            "sadness": {
+              "precision": 0.5180722891566265,
+              "recall": 0.41346153846153844,
+              "f1-score": 0.45989304812834225,
+              "support": 104.0
+            },
+            "surprise": {
+              "precision": 0.2857142857142857,
+              "recall": 0.13793103448275862,
+              "f1-score": 0.18604651162790697,
+              "support": 87.0
+            },
+            "trust": {
+              "precision": 0.6102719033232629,
+              "recall": 0.5804597701149425,
+              "f1-score": 0.5949926362297496,
+              "support": 348.0
+            },
+            "micro avg": {
+              "precision": 0.5164179104477612,
+              "recall": 0.4726775956284153,
+              "f1-score": 0.49358059914407987,
+              "support": 1098.0
+            },
+            "macro avg": {
+              "precision": 0.47585290601911984,
+              "recall": 0.42289601281375766,
+              "f1-score": 0.4323812564419663,
+              "support": 1098.0
+            },
+            "weighted avg": {
+              "precision": 0.5378552206516564,
+              "recall": 0.4726775956284153,
+              "f1-score": 0.4950002344371774,
+              "support": 1098.0
+            }
+          },
+          "confusion_rows_gold": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion_cols_pred": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion": [
+            [
+              161,
+              11,
+              65,
+              10,
+              6,
+              8,
+              14,
+              50
+            ],
+            [
+              16,
+              4,
+              43,
+              1,
+              0,
+              6,
+              2,
+              4
+            ],
+            [
+              11,
+              8,
+              9,
+              31,
+              0,
+              2,
+              1,
+              3
+            ],
+            [
+              10,
+              9,
+              2,
+              0,
+              27,
+              3,
+              2,
+              40
+            ],
+            [
+              22,
+              1,
+              18,
+              1,
+              4,
+              43,
+              2,
+              13
+            ],
+            [
+              14,
+              17,
+              14,
+              0,
+              3,
+              8,
+              12,
+              19
+            ],
+            [
+              23,
+              43,
+              14,
+              1,
+              43,
+              13,
+              9,
+              202
+            ]
+          ],
+          "top_confusions": [
+            {
+              "gold": "anger",
+              "pred": "disgust",
+              "n": 65
+            },
+            {
+              "gold": "anger",
+              "pred": "trust",
+              "n": 50
+            },
+            {
+              "gold": "trust",
+              "pred": "anticipation",
+              "n": 43
+            },
+            {
+              "gold": "trust",
+              "pred": "joy",
+              "n": 43
+            },
+            {
+              "gold": "joy",
+              "pred": "trust",
+              "n": 40
+            },
+            {
+              "gold": "trust",
+              "pred": "anger",
+              "n": 23
+            },
+            {
+              "gold": "sadness",
+              "pred": "anger",
+              "n": 22
+            },
+            {
+              "gold": "surprise",
+              "pred": "trust",
+              "n": 19
+            }
+          ]
+        },
+        "restricted_to_target_labels": {
+          "n": 1098,
+          "accuracy": 0.5081967213114754,
+          "macro_f1": 0.4482899400182469,
+          "weighted_f1": 0.5105169533643146,
+          "macro_precision": 0.46169706229362845,
+          "macro_recall": 0.4600443212506323,
+          "bootstrap_95ci": {
+            "accuracy": [
+              0.4808743169398907,
+              0.5355191256830601
+            ],
+            "macro_f1": [
+              0.4165308561300459,
+              0.47983286135733944
+            ],
+            "weighted_f1": [
+              0.48258355205932885,
+              0.5371182158393447
+            ],
+            "macro_precision": [
+              0.42903193372195336,
+              0.49576328642432743
+            ],
+            "macro_recall": [
+              0.42876667263371054,
+              0.49264810216372623
+            ]
+          },
+          "per_class": {
+            "anger": {
+              "precision": 0.6188679245283019,
+              "recall": 0.5046153846153846,
+              "f1-score": 0.5559322033898305,
+              "support": 325.0
+            },
+            "disgust": {
+              "precision": 0.2694610778443114,
+              "recall": 0.5921052631578947,
+              "f1-score": 0.37037037037037035,
+              "support": 76.0
+            },
+            "fear": {
+              "precision": 0.6271186440677966,
+              "recall": 0.5692307692307692,
+              "f1-score": 0.5967741935483871,
+              "support": 65.0
+            },
+            "joy": {
+              "precision": 0.2755102040816326,
+              "recall": 0.2903225806451613,
+              "f1-score": 0.28272251308900526,
+              "support": 93.0
+            },
+            "sadness": {
+              "precision": 0.4942528735632184,
+              "recall": 0.41346153846153844,
+              "f1-score": 0.450261780104712,
+              "support": 104.0
+            },
+            "surprise": {
+              "precision": 0.33962264150943394,
+              "recall": 0.20689655172413793,
+              "f1-score": 0.2571428571428571,
+              "support": 87.0
+            },
+            "trust": {
+              "precision": 0.6070460704607046,
+              "recall": 0.6436781609195402,
+              "f1-score": 0.6248256624825662,
+              "support": 348.0
+            },
+            "accuracy": 0.5081967213114754,
+            "macro avg": {
+              "precision": 0.46169706229362845,
+              "recall": 0.4600443212506323,
+              "f1-score": 0.4482899400182469,
+              "support": 1098.0
+            },
+            "weighted avg": {
+              "precision": 0.5284132781549045,
+              "recall": 0.5081967213114754,
+              "f1-score": 0.5105169533643146,
+              "support": 1098.0
+            }
+          },
+          "confusion_rows_gold": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion_cols_pred": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion": [
+            [
+              164,
+              0,
+              65,
+              12,
+              8,
+              8,
+              14,
+              54
+            ],
+            [
+              17,
+              0,
+              45,
+              2,
+              0,
+              6,
+              2,
+              4
+            ],
+            [
+              12,
+              0,
+              9,
+              37,
+              1,
+              2,
+              1,
+              3
+            ],
+            [
+              10,
+              0,
+              2,
+              1,
+              27,
+              3,
+              4,
+              46
+            ],
+            [
+              22,
+              0,
+              18,
+              2,
+              4,
+              43,
+              2,
+              13
+            ],
+            [
+              14,
+              0,
+              14,
+              1,
+              5,
+              10,
+              18,
+              25
+            ],
+            [
+              26,
+              0,
+              14,
+              4,
+              53,
+              15,
+              12,
+              224
+            ]
+          ],
+          "top_confusions": [
+            {
+              "gold": "anger",
+              "pred": "disgust",
+              "n": 65
+            },
+            {
+              "gold": "anger",
+              "pred": "trust",
+              "n": 54
+            },
+            {
+              "gold": "trust",
+              "pred": "joy",
+              "n": 53
+            },
+            {
+              "gold": "joy",
+              "pred": "trust",
+              "n": 46
+            },
+            {
+              "gold": "trust",
+              "pred": "anger",
+              "n": 26
+            },
+            {
+              "gold": "surprise",
+              "pred": "trust",
+              "n": 25
+            },
+            {
+              "gold": "sadness",
+              "pred": "anger",
+              "n": 22
+            },
+            {
+              "gold": "sadness",
+              "pred": "disgust",
+              "n": 18
+            }
+          ]
+        }
+      },
+      "note": "strict6 + GoEmotions labels that are Plutchik intensity variants (annoyance->anger, grief->sadness, admiration->trust)"
+    },
+    "goemotions_intensity_variants_detail": {
+      "admiration": {
+        "target": "trust",
+        "n": 348,
+        "accuracy": 0.5804597701149425,
+        "pred_distribution": {
+          "disgust": 14,
+          "anticipation": 43,
+          "trust": 202,
+          "anger": 23,
+          "joy": 43,
+          "sadness": 13,
+          "surprise": 9,
+          "fear": 1
+        }
+      },
+      "annoyance": {
+        "target": "anger",
+        "n": 194,
+        "accuracy": 0.5103092783505154,
+        "pred_distribution": {
+          "disgust": 39,
+          "anger": 99,
+          "sadness": 5,
+          "trust": 27,
+          "surprise": 6,
+          "fear": 7,
+          "anticipation": 6,
+          "joy": 5
+        }
+      },
+      "grief": {
+        "target": "sadness",
+        "n": 2,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "sadness": 2
+        }
+      }
+    },
+    "goemotions_dyads_lenient": {
+      "disapproval": {
+        "n": 195,
+        "components": [
+          "surprise",
+          "sadness"
+        ],
+        "hit_rate": 0.07692307692307693,
+        "chance_uniform": 0.25,
+        "pred_distribution": {
+          "anger": 71,
+          "disgust": 44,
+          "anticipation": 11,
+          "surprise": 10,
+          "trust": 46,
+          "joy": 3,
+          "sadness": 5,
+          "fear": 5
+        }
+      },
+      "love": {
+        "n": 159,
+        "components": [
+          "joy",
+          "trust"
+        ],
+        "hit_rate": 0.5723270440251572,
+        "chance_uniform": 0.25,
+        "pred_distribution": {
+          "trust": 69,
+          "anticipation": 26,
+          "anger": 15,
+          "sadness": 16,
+          "joy": 22,
+          "fear": 1,
+          "disgust": 7,
+          "surprise": 3
+        }
+      },
+      "optimism": {
+        "n": 107,
+        "components": [
+          "anticipation",
+          "joy"
+        ],
+        "hit_rate": 0.2803738317757009,
+        "chance_uniform": 0.25,
+        "pred_distribution": {
+          "anticipation": 28,
+          "surprise": 3,
+          "trust": 37,
+          "anger": 16,
+          "disgust": 10,
+          "sadness": 9,
+          "joy": 2,
+          "fear": 2
+        }
+      },
+      "remorse": {
+        "n": 44,
+        "components": [
+          "sadness",
+          "disgust"
+        ],
+        "hit_rate": 0.22727272727272727,
+        "chance_uniform": 0.25,
+        "pred_distribution": {
+          "trust": 16,
+          "disgust": 3,
+          "anticipation": 1,
+          "anger": 15,
+          "sadness": 7,
+          "fear": 2
+        }
+      },
+      "_overall": {
+        "n": 505,
+        "hit_rate": 0.2891089108910891,
+        "chance_uniform": 0.25
+      }
+    },
+    "xed_primary8": {
+      "n": 13653,
+      "target_labels": [
+        "anger",
+        "anticipation",
+        "disgust",
+        "fear",
+        "joy",
+        "sadness",
+        "surprise",
+        "trust"
+      ],
+      "class_counts": {
+        "anger": 2390,
+        "anticipation": 2028,
+        "disgust": 1413,
+        "fear": 1529,
+        "joy": 1721,
+        "sadness": 1527,
+        "surprise": 1428,
+        "trust": 1617
+      },
+      "baselines": {
+        "majority_class": {
+          "n": 13653,
+          "accuracy": 0.17505310188237017,
+          "macro_f1": 0.037243657670011844,
+          "weighted_f1": 0.052156942404645606,
+          "macro_precision": 0.02188163773529627,
+          "macro_recall": 0.125,
+          "label": "anger"
+        },
+        "uniform_random": {
+          "n": 13653,
+          "accuracy": 0.12854317732366513,
+          "macro_f1": 0.12756781064341577,
+          "weighted_f1": 0.1294885832924776,
+          "macro_precision": 0.1285144949718785,
+          "macro_recall": 0.12861432893701558
+        }
+      },
+      "settings": {
+        "all_eight_outputs": {
+          "n": 13653,
+          "accuracy": 0.34029151102321836,
+          "macro_f1": 0.30960562946069264,
+          "weighted_f1": 0.32064322926860783,
+          "macro_precision": 0.3875107328418487,
+          "macro_recall": 0.32268327598907526,
+          "bootstrap_95ci": {
+            "accuracy": [
+              0.33282062550355235,
+              0.3474712517395444
+            ],
+            "macro_f1": [
+              0.30238009471047966,
+              0.31744959956927643
+            ],
+            "weighted_f1": [
+              0.31370356834575963,
+              0.32823374416381557
+            ],
+            "macro_precision": [
+              0.3766304079813489,
+              0.39874034281634635
+            ],
+            "macro_recall": [
+              0.31559644014744387,
+              0.32968457184240724
+            ]
+          },
+          "per_class": {
+            "anger": {
+              "precision": 0.3568004793289395,
+              "recall": 0.49832635983263596,
+              "f1-score": 0.41585195530726254,
+              "support": 2390.0
+            },
+            "anticipation": {
+              "precision": 0.36831359738668845,
+              "recall": 0.4447731755424063,
+              "f1-score": 0.40294840294840295,
+              "support": 2028.0
+            },
+            "disgust": {
+              "precision": 0.3031423290203327,
+              "recall": 0.23213021939136588,
+              "f1-score": 0.2629258517034068,
+              "support": 1413.0
+            },
+            "fear": {
+              "precision": 0.4475347661188369,
+              "recall": 0.2315238718116416,
+              "f1-score": 0.30517241379310345,
+              "support": 1529.0
+            },
+            "joy": {
+              "precision": 0.5933014354066986,
+              "recall": 0.14410226612434632,
+              "f1-score": 0.2318840579710145,
+              "support": 1721.0
+            },
+            "sadness": {
+              "precision": 0.46525096525096526,
+              "recall": 0.31565160445317614,
+              "f1-score": 0.3761217323449083,
+              "support": 1527.0
+            },
+            "surprise": {
+              "precision": 0.3202247191011236,
+              "recall": 0.07983193277310924,
+              "f1-score": 0.12780269058295965,
+              "support": 1428.0
+            },
+            "trust": {
+              "precision": 0.24551757112120487,
+              "recall": 0.6351267779839208,
+              "f1-score": 0.35413793103448277,
+              "support": 1617.0
+            },
+            "accuracy": 0.34029151102321836,
+            "macro avg": {
+              "precision": 0.3875107328418487,
+              "recall": 0.32268327598907526,
+              "f1-score": 0.30960562946069264,
+              "support": 13653.0
+            },
+            "weighted avg": {
+              "precision": 0.38805439793820745,
+              "recall": 0.34029151102321836,
+              "f1-score": 0.32064322926860783,
+              "support": 13653.0
+            }
+          },
+          "confusion_rows_gold": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion_cols_pred": [
+            "anger",
+            "anticipation",
+            "disgust",
+            "fear",
+            "joy",
+            "sadness",
+            "surprise",
+            "trust"
+          ],
+          "confusion": [
+            [
+              1191,
+              283,
+              204,
+              101,
+              15,
+              70,
+              38,
+              488
+            ],
+            [
+              253,
+              902,
+              72,
+              58,
+              72,
+              86,
+              37,
+              548
+            ],
+            [
+              574,
+              116,
+              328,
+              51,
+              14,
+              58,
+              32,
+              240
+            ],
+            [
+              406,
+              284,
+              79,
+              354,
+              11,
+              94,
+              59,
+              242
+            ],
+            [
+              117,
+              192,
+              34,
+              17,
+              248,
+              69,
+              36,
+              1008
+            ],
+            [
+              364,
+              85,
+              202,
+              85,
+              18,
+              482,
+              26,
+              265
+            ],
+            [
+              251,
+              353,
+              126,
+              97,
+              27,
+              95,
+              114,
+              365
+            ],
+            [
+              182,
+              234,
+              37,
+              28,
+              13,
+              82,
+              14,
+              1027
+            ]
+          ],
+          "top_confusions": [
+            {
+              "gold": "joy",
+              "pred": "trust",
+              "n": 1008
+            },
+            {
+              "gold": "disgust",
+              "pred": "anger",
+              "n": 574
+            },
+            {
+              "gold": "anticipation",
+              "pred": "trust",
+              "n": 548
+            },
+            {
+              "gold": "anger",
+              "pred": "trust",
+              "n": 488
+            },
+            {
+              "gold": "fear",
+              "pred": "anger",
+              "n": 406
+            },
+            {
+              "gold": "surprise",
+              "pred": "trust",
+              "n": 365
+            },
+            {
+              "gold": "sadness",
+              "pred": "anger",
+              "n": 364
+            },
+            {
+              "gold": "surprise",
+              "pred": "anticipation",
+              "n": 353
+            }
+          ]
+        }
+      },
+      "note": "XED English human annotations, 8 Plutchik primaries, single-label items only (neutral file not used)"
+    }
+  }
+}
