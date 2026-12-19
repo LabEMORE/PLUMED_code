@@ -1,0 +1,125 @@
+{
+ "_note": "Classification heads only (RobertaClassificationHead: dropout 0.1 -> dense 1024x1024 -> tanh -> dropout 0.1 -> out_proj). Backbone: sentence-transformers/all-roberta-large-v1 (frozen, not redistributed); input = last_hidden_state[:,0,:] of the <s> token, max_length 256. label_order = sklearn LabelEncoder classes saved at training time (label_encoder_classes*.npy). Load with: sd=torch.load(f); logits = out_proj(tanh(dense(cls)))",
+ "primary": {
+  "file": "head_primary.pt",
+  "label_order": [
+   "anger",
+   "anticipation",
+   "disgust",
+   "fear",
+   "joy",
+   "sadness",
+   "surprise",
+   "trust"
+  ],
+  "num_labels": 8,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "all-roberta-large-v1-finetuned\\checkpoint-3360",
+  "best_metric": 0.8345250255362615,
+  "epochs_run": 8.0
+ },
+ "secondary_anger": {
+  "file": "head_secondary_anger.pt",
+  "label_order": [
+   "anger",
+   "annoyance",
+   "rage"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_anger-finetuned\\checkpoint-553",
+  "best_metric": 0.8633879781420765,
+  "epochs_run": 7.0
+ },
+ "secondary_anticipation": {
+  "file": "head_secondary_anticipation.pt",
+  "label_order": [
+   "anticipation",
+   "interest",
+   "vigilance"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_anticipation-finetuned\\checkpoint-395",
+  "best_metric": 0.9234972677595629,
+  "epochs_run": 5.0
+ },
+ "secondary_disgust": {
+  "file": "head_secondary_disgust.pt",
+  "label_order": [
+   "boredom",
+   "disgust",
+   "loathing"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_disgust-finetuned\\checkpoint-632",
+  "best_metric": 0.9781420765027322,
+  "epochs_run": 8.0
+ },
+ "secondary_fear": {
+  "file": "head_secondary_fear.pt",
+  "label_order": [
+   "apprehension",
+   "fear",
+   "terror"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_fear-finetuned\\checkpoint-632",
+  "best_metric": 0.8087431693989071,
+  "epochs_run": 8.0
+ },
+ "secondary_joy": {
+  "file": "head_secondary_joy.pt",
+  "label_order": [
+   "ecstasy",
+   "joy",
+   "serenity"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_joy-finetuned\\checkpoint-395",
+  "best_metric": 0.8907103825136612,
+  "epochs_run": 5.0
+ },
+ "secondary_sadness": {
+  "file": "head_secondary_sadness.pt",
+  "label_order": [
+   "grief",
+   "pensiveness",
+   "sadness"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_sadness-finetuned\\checkpoint-632",
+  "best_metric": 0.7868852459016393,
+  "epochs_run": 8.0
+ },
+ "secondary_surprise": {
+  "file": "head_secondary_surprise.pt",
+  "label_order": [
+   "amazement",
+   "distraction",
+   "surprise"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_surprise-finetuned\\checkpoint-395",
+  "best_metric": 0.8032786885245902,
+  "epochs_run": 5.0
+ },
+ "secondary_trust": {
+  "file": "head_secondary_trust.pt",
+  "label_order": [
+   "acceptance",
+   "admiration",
+   "trust"
+  ],
+  "num_labels": 3,
+  "transformers_version": "4.48.2",
+  "best_checkpoint": "Sec_trust-finetuned\\checkpoint-237",
+  "best_metric": 0.9016393442622951,
+  "epochs_run": 3.0
+ }
+}

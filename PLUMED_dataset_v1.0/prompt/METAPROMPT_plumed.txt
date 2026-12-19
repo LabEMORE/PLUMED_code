@@ -1,0 +1,196 @@
+PLUMED — generation meta-prompt (v1.0)
+======================================
+Template of the zero-shot generation prompt used to build the PLUMED corpus
+(Plutchik LLM Utterances with Multi-level Emotion Data). One call = one batch of
+labelled utterances. No example utterances are given to the generator.
+
+How to use: pick a VARIABLES set (A, B or C), substitute every {PLACEHOLDER} in
+the TEMPLATE with the value given in the set, send the result as a single message.
+Generators used for the released corpus: GPT-3.5 (ChatGPT chat interface,
+independent sessions, no memory across sessions) and LLaMA-2 uncensored 7B,
+4-bit quantization (Ollama), both with default decoding settings.
+
+Provenance: set A reproduces, verbatim, PROMPT_primary_intensity.txt — the prompt
+actually used for primary emotions and intensity variants. Sets B and C are
+RECONSTRUCTIONS of the "analogous prompts" used for affective states and for
+neutral (see DATASHEET.md, "Collection process"): the exact wording of those two
+prompts was not archived. See README.md in this folder.
+
+Column names in the released CSV files: fine_label = {LABEL1_NAME},
+mapped_label = {LABEL2_NAME}.
+
+
+VARIABLES
+---------
+{N}                   number of utterances per batch
+{LABEL1_NAME}         name of the first label field (fine-grained label)
+{LABEL2_NAME}         name of the second label field (mapped label)
+{LABEL_SPACE_BLOCK}   definition of the valid labels for both fields
+{N_CATEGORIES}        number of {LABEL1_NAME} categories to balance the batch over
+{CLARITY_BLOCK}       what each sentence must express (or must not express, for neutral)
+{INTENSITY_BLOCK}     ordering constraints between variants of the same primary (empty if none)
+{COVERAGE_CHECK}      final self-check on label coverage
+{DISTINGUISH_CHECK}   final self-check on what must be distinguishable
+
+
+TEMPLATE
+--------
+Generate exactly {N} unique, natural, meaningful English sentences designed for emotion classification.
+Each sentence must express one clearly identifiable emotional state and must be labeled using the following format:
+[sentence],[{LABEL1_NAME}],[{LABEL2_NAME}]
+Valid emotion labels
+{LABEL_SPACE_BLOCK}
+Distribution requirements
+Generate exactly {N} sentences.
+Distribute the sentences as evenly as possible across all {N_CATEGORIES} {LABEL1_NAME} categories.
+Ensure the distribution is balanced across both {LABEL1_NAME} and {LABEL2_NAME}
+Emotional clarity
+{CLARITY_BLOCK}
+{INTENSITY_BLOCK}
+Diversity requirements
+Maximize diversity across the dataset.
+Vary:
+topics and situations: relationships, friendship, family, work, study, travel, nature, health, technology, money, hobbies, celebrations, failures, achievements, conflicts, memories, uncertainty, everyday life, etc.
+sentence structures
+grammatical constructions
+sentence length
+vocabulary
+subjects and characters
+settings
+perspectives
+positive, negative, and neutral contexts where appropriate
+Do not repeatedly use the same sentence templates.
+Do not generate paraphrases of previous sentences.
+Avoid excessive use of:
+"I feel..."
+"She felt..."
+"He was..."
+"They were..."
+"I am..."
+"It made me..."
+Use a mixture of first person, third person, and impersonal constructions where natural.
+Semantic constraints
+Each sentence must:
+Be grammatically correct and natural English.
+Have a clear meaning.
+Express exactly one dominant emotion.
+Match the assigned {LABEL1_NAME}
+Match the corresponding {LABEL2_NAME}.
+Be meaningfully different from every other sentence.
+Dataset quality
+Treat the output as a dataset for machine-learning emotion classification.
+Therefore:
+do not make labels obvious only because the exact emotion word appears in the sentence
+avoid artificial or unnatural sentences
+avoid repetitive emotional expressions
+avoid stereotypical examples
+include realistic everyday situations
+ensure that the emotional signal comes primarily from semantic context
+make each sentence independently understandable without additional context
+Output format
+Output only the {N} labeled sentences.
+Use exactly one sentence per line.
+Do not use:
+numbering
+bullet points
+headings
+explanations
+quotation marks around sentences
+blank lines
+additional metadata
+The only allowed format is:
+sentence,{LABEL1_NAME},{LABEL2_NAME}
+Before finalizing, internally verify that:
+there are exactly {N} lines
+every line contains exactly one sentence and two labels
+every label is valid
+every {LABEL1_NAME} is paired with the correct {LABEL2_NAME}
+{COVERAGE_CHECK}
+no two sentences are substantially similar
+{DISTINGUISH_CHECK}
+Begin generation now.
+
+
+VARIABLES — SET A: primary emotions and intensity variants (as used; = PROMPT_primary_intensity.txt)
+---------------------------------------------------------------------------------------------------
+{N} = 100
+{LABEL1_NAME} = emotionlabel1
+{LABEL2_NAME} = emotionlabel2
+{N_CATEGORIES} = 24
+{LABEL_SPACE_BLOCK} =
+The emotionlabel2 field represents the primary emotion according to Plutchik's model:
+joy
+trust
+fear
+surprise
+sadness
+disgust
+anger
+anticipation
+The emotionlabel1 field represents the specific intensity or variant of the primary emotion:
+joy → serenity, joy, ecstasy
+trust → acceptance, trust, admiration
+fear → apprehension, fear, terror
+surprise → distraction, surprise, amazement
+sadness → pensiveness, sadness, grief
+disgust → boredom, disgust, loathing
+anger → annoyance, anger, rage
+anticipation → interest, anticipation, vigilance
+{CLARITY_BLOCK} =
+The emotion expressed in each sentence must be unambiguous from the sentence itself.
+The sentence should communicate the intended emotion and don't rely solely on explicit emotion words such as "happy," "sad," "angry," or "afraid." Whenever possible, communicate the emotion naturally through the situation or reaction.
+{INTENSITY_BLOCK} =
+For intensity-based labels, make the intensity clearly distinguishable:
+serenity < joy < ecstasy
+acceptance < trust < admiration
+apprehension < fear < terror
+distraction < surprise < amazement
+pensiveness < sadness < grief
+boredom < disgust < loathing
+annoyance < anger < rage
+interest < anticipation < vigilance
+The distinction between adjacent intensities must be meaningful. Do not use the same emotional scenario and simply replace one adjective with a stronger one.
+{COVERAGE_CHECK} = all 8 primary emotions are represented
+{DISTINGUISH_CHECK} = the intended emotion and intensity are clearly distinguishable
+
+
+VARIABLES — SET B: affective states / primary dyads (RECONSTRUCTED — wording not archived)
+-------------------------------------------------------------------------------------------
+{N} = 100
+{LABEL1_NAME} = emotionlabel1
+{LABEL2_NAME} = emotionlabel2
+{N_CATEGORIES} = 8
+{LABEL_SPACE_BLOCK} =
+The emotionlabel1 field represents an affective state defined as a primary dyad of Plutchik's model, i.e. the blend of two adjacent primary emotions:
+love = joy + trust
+submission = trust + fear
+awe = fear + surprise
+disapproval = surprise + sadness
+remorse = sadness + disgust
+contempt = disgust + anger
+aggressiveness = anger + anticipation
+optimism = anticipation + joy
+The emotionlabel2 field repeats the affective state (love, submission, awe, disapproval, remorse, contempt, aggressiveness, optimism).
+{CLARITY_BLOCK} =
+The affective state expressed in each sentence must be unambiguous from the sentence itself and must result from the blend of the two primary emotions that define it, not from one of them alone.
+The sentence should communicate the intended state and don't rely solely on explicit emotion words. Whenever possible, communicate the state naturally through the situation or reaction.
+{INTENSITY_BLOCK} = (empty)
+{COVERAGE_CHECK} = all 8 affective states are represented
+{DISTINGUISH_CHECK} = the intended affective state is clearly distinguishable from its two component emotions taken alone
+
+
+VARIABLES — SET C: neutral (RECONSTRUCTED — wording not archived)
+------------------------------------------------------------------
+{N} = 100
+{LABEL1_NAME} = emotionlabel1
+{LABEL2_NAME} = emotionlabel2
+{N_CATEGORIES} = 1
+{LABEL_SPACE_BLOCK} =
+Both the emotionlabel1 and the emotionlabel2 field take the single value:
+neutral
+{CLARITY_BLOCK} =
+Each sentence must be emotionally neutral: a factual, descriptive or procedural statement about everyday life that conveys no identifiable emotional state of the speaker or of the people described.
+Do not include emotion words, evaluative adjectives, exclamations or situations that would naturally trigger one of Plutchik's primary emotions.
+{INTENSITY_BLOCK} = (empty)
+{COVERAGE_CHECK} = every line is labeled neutral,neutral
+{DISTINGUISH_CHECK} = no sentence could reasonably be assigned to any of Plutchik's primary emotions, intensity variants or dyads
